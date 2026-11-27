@@ -1,0 +1,35 @@
+{
+  "services": [
+    {
+      "type": "app",
+      "data": {
+        "serviceName": "bkn-api-gateway",
+        "source": {
+          "type": "github",
+          "owner": "digitisasi",
+          "repo": "bkn-api-gateway",
+          "ref": "main",
+          "path": "/",
+          "autoDeploy": true
+        },
+        "build": {
+          "type": "dockerfile",
+          "file": "Dockerfile"
+        },
+        "env": "PORT=8000\nAPP_NAME=BKN Web Service API Gateway\nGATEWAY_API_KEY=change-me\nSIASN_WS_URL=https://apimws.bkn.go.id:8243\nSIASN_TIMEOUT=60\nSIASN_VERIFY_SSL=true",
+        "deploy": {
+          "replicas": 1,
+          "zeroDowntime": true
+        },
+        "domains": [
+          {
+            "host": "$(EASYPANEL_DOMAIN)",
+            "https": true,
+            "port": 8000,
+            "path": "/"
+          }
+        ]
+      }
+    }
+  ]
+}

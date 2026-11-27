@@ -1,0 +1,15 @@
+services:
+  gateway:
+    build: .
+    image: bkn-api-gateway:latest
+    container_name: bkn-api-gateway
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: "${APP_NAME:-BKN Web Service API Gateway}"
+      GATEWAY_API_KEY: "${GATEWAY_API_KEY:-}"
+      SIASN_WS_URL: "${SIASN_WS_URL:-https://apimws.bkn.go.id:8243}"
+      SIASN_TIMEOUT: "${SIASN_TIMEOUT:-60}"
+      SIASN_VERIFY_SSL: "${SIASN_VERIFY_SSL:-true}"
+      PORT: "8000"
