@@ -43,7 +43,7 @@ responsible for obtaining the BKN APIM token (`Authorization`) and SSO token
 
 ## Requirements
 
-- Go **1.22+** (to build), or just Docker.
+- Go **1.27+** (to build), or just Docker.
 - A server whose public IP is whitelisted by BKN.
 
 ## Quick start (local)
